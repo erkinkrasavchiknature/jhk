@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Flex & Grid Tasks</title>
+<style>
+/* -------------------- 1. МЕНЮ -------------------- */
+.menu {
+  display: flex;
+  justify-content: space-between;
+  background: #eee;
+  padding: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: black;
+  font-size: 18px;
+}
+
+/* -------------------- 2. ТАУАР КАРТОЧКАЛАРЫ -------------------- */
+.products {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.card {
+  width: 30%;
+  min-width: 200px;
+  background: #f3f3f3;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+/* -------------------- 3. ОРТАҒА ҚОЮ -------------------- */
+.center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40vh; /* 100vh қылса бүкіл экран болады */
+  margin-top: 30px;
+  background: #e0f4ff;
+}
+.inner {
+  background: #87cefa;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+/* -------------------- 4. ЧАТ ХАБАРЛАМАЛАРЫ -------------------- */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 40px 0;
+}
+.msg {
+  padding: 10px 15px;
+  max-width: 60%;
+  border-radius: 10px;
+}
+.left {
+  align-self: flex-start;
+  background: #eee;
+}
+.right {
+  align-self: flex-end;
+  background: #c7eaff;
+}
+
+/* -------------------- GRID -------------------- */
+
+/* --- 1. 3x3 ФОТОСЕТКА --- */
+.grid-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 40px;
+}
+
+/* --- 2. ЛЭНДИНГ MAKETI --- */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "main sidebar"
+    "footer footer";
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  margin-top: 40px;
+}
+header { grid-area: header; background: #ddd; padding: 20px; }
+main    { grid-area: main; background: #eee; padding: 20px; }
+aside   { grid-area: sidebar; background: #ccc; padding: 20px; }
+footer  { grid-area: footer; background: #ddd; padding: 20px; }
+
+/* --- 3. Профиль карточкасы --- */
+.profile {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  margin-top: 40px;
+  background: #f7f7f7;
+  padding: 20px;
+  border-radius: 10px;
+}
+.profile img {
+  grid-row: span 2;
+  border-radius: 5px;
+}
+
+/* --- 4. Адаптивті карточкалар торы --- */
+.card-grid {
+  margin-top: 40px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.card2 {
+  background: #eaeaea;
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<h2>1. Горизонталды меню</h2>
+<nav class="menu">
+  <a href="#">Басты бет</a>
+  <a href="#">Біз туралы</a>
+  <a href="#">Қызметтер</a>
+  <a href="#">Байланыс</a>
+</nav>
+
+<h2>2. Тауар карточкалары</h2>
+<div class="products">
+  <div class="card">Тауар 1</div>
+  <div class="card">Тауар 2</div>
+  <div class="card">Тауар 3</div>
+</div>
+
+<h2>3. Блокты экран ортасына қою</h2>
+<div class="center">
+  <div class="inner">Мен ортамын</div>
+</div>
+
+<h2>4. Чат хабарламалары</h2>
+<div class="chat">
+  <div class="msg left">Сәлем!</div>
+  <div class="msg right">Сәлем, қалайсың?</div>
+  <div class="msg left">Жақсы, өзің ше?</div>
+</div>
+
+<h2>5. Grid – 3×3 фотосетка</h2>
+<div class="grid-photos">
+  <img src="https://avatars.mds.yandex.net/i?id=4cd53b784a3659d98f8570af045438ca8f5ff141-10190941-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=c48ef49bc8fe6e8a5fb68b7b1896e6873299036c-5593492-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=4c1c830a248c7679a0004e4204aa12f9daa62294-4912124-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=8de6f56ef8aea91ac451e0e1e8e163f119d35d82-4644445-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=d298a28a476e836d2d575c324c2ce13db990ee39-4033769-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=4bf38c712ef1434a9246006b602e4db03505adfa-5651933-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=50db6a1c09d1daf6f2fd25dc13c3cf11d7cd7ff8-10551030-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=051db0a4cc06f32389233b23c8c8ffc8ad32a8b2-4577239-images-thumbs&n=13">
+  <img src="https://avatars.mds.yandex.net/i?id=2d8bf2d36b6d0db72380a18eba9a8ebcc09743fb-5088988-images-thumbs&n=13">
+</div>
+
+<h2>6. Grid – Лэндинг макеті</h2>
+<div class="layout">
+  <header>Header</header>
+  <main>Main Content</main>
+  <aside>Sidebar</aside>
+  <footer>Footer</footer>
+</div>
+
+<h2>7. Grid – Профиль карточкасы</h2>
+<div class="profile">
+  <img src="https://avatars.mds.yandex.net/i?id=14416f9a5f728cfa5eb73379745181c25e9ca4a6-9599837-images-thumbs&n=13">
+  <div><h3>Asetilla Erkin</h3></div>
+</div>
+
+<h2>8. Grid – Адаптивті карточкалар торы</h2>
+<div class="card-grid">
+  <div class="card2">1</div>
+  <div class="card2">2</div>
+  <div class="card2">3</div>
+  <div class="card2">4</div>
+</div>
+
+</body>
+</html>
